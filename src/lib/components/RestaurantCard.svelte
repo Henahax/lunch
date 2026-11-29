@@ -70,7 +70,6 @@
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
 					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
 					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
-						{#if isStale}<span class="stale-menu-age">Vorwoche</span>{/if}
 						<span class:stale-menu-date={isStale}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
