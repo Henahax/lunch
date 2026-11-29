@@ -34,7 +34,7 @@
 	class="restaurant-card relative min-w-0 rounded-lg border"
 >
 	<summary
-		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-12 text-xl font-bold"
+		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-10 text-xl font-bold"
 	>
 		<h3 class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</h3>
 		{#if isStale}
@@ -70,7 +70,6 @@
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
 					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
 					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
-						{#if isStale}<span class="stale-menu-age">Vorwoche</span>{/if}
 						<span class:stale-menu-date={isStale}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
