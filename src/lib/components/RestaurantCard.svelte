@@ -34,7 +34,7 @@
 	class="restaurant-card relative min-w-0 rounded-lg border"
 >
 	<summary
-		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-12 text-xl font-bold"
+		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-10 text-xl font-bold"
 	>
 		<h3 class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</h3>
 		{#if isStale}
