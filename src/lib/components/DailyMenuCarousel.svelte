@@ -93,9 +93,7 @@
 							aria-current={!isStale && day.date === todayDate ? 'date' : undefined}
 						>
 							{day.name}
-							<span class="menu-compact-label font-normal" class:stale-menu-date={isStale}
-								>{day.label}</span
-							>
+							<span class="font-normal" class:stale-menu-date={isStale}>{day.label}</span>
 						</h5>
 						{#each dailyMenus.filter((menu) => menu.validFrom === day.date) as menu (menu.id)}
 							{#each menu.items as item (item.id)}

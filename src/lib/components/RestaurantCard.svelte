@@ -51,7 +51,7 @@
 		<h3 class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</h3>
 		{#if favoriteDishCount > 0}
 			<span
-				class="menu-compact-label menu-badge restaurant-card__favorite shrink-0"
+				class="menu-badge restaurant-card__favorite shrink-0"
 				aria-label="{favoriteDishCount} {favoriteDishCount === 1
 					? 'Lieblingsgericht'
 					: 'Lieblingsgerichte'} enthalten"
@@ -62,7 +62,7 @@
 			</span>
 		{/if}
 		{#if isStale}
-			<span class="menu-compact-label menu-badge stale-menu-badge ml-auto shrink-0">
+			<span class="menu-badge stale-menu-badge ml-auto shrink-0">
 				<i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
 				<span>Vorwoche</span>
 			</span>
@@ -93,8 +93,8 @@
 			<section class="grid gap-1">
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
 					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
-					<p class="menu-compact-label menu-period inline-flex items-center gap-1 self-start text-xs">
-						<span class="menu-compact-label" class:stale-menu-date={isStale}>
+					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
+						<span class:stale-menu-date={isStale}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
 					</p>
