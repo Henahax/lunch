@@ -33,6 +33,7 @@ function normalizeLabel(value: string): string {
 		DONNERSTAG: 'Donnerstag',
 		FREITAG: 'Freitag',
 		MITFLEISCH: 'Mit Fleisch',
+		FLEISCH: 'Mit Fleisch',
 		VEGETARISCH: 'Vegetarisch',
 		VEGAN: 'Vegan',
 		'WEEKLY-BOWL': 'Weekly Bowl',
@@ -180,15 +181,17 @@ function parseMenuLines(
 				dailyCategory = line;
 				continue;
 			}
-			if (dailyCategory && !/^Tagesgerichte$/i.test(line)) {
+			if (!/^Tagesgerichte$/i.test(line)) {
+				// Some Noon cards omit the heading above the first, meat-based daily dish.
+				const itemCategory = dailyCategory ?? 'Mit Fleisch';
 				const previousItem = dayItems[dayIndex].at(-1);
-				if (line.startsWith('(') && previousItem?.category === dailyCategory) {
+				if (line.startsWith('(') && previousItem?.category === itemCategory) {
 					previousItem.description = cleanText(`${previousItem.description} ${line}`);
 					continue;
 				}
 				dayItems[dayIndex].push({
 					code: '',
-					category: dailyCategory,
+					category: itemCategory,
 					name: line,
 					description: ''
 				});
