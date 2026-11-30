@@ -221,18 +221,31 @@ details.restaurant-card[open] > .restaurant-card__summary::before {
 	background-color: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
 }
 
-.stale-menu-badge {
+.menu-compact-label {
+	line-height: 2;
+}
+
+.menu-badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
-	border: 1px solid color-mix(in srgb, var(--color-highlight) 65%, var(--color-border));
+	border: 1px solid;
 	border-radius: 0.25rem;
 	padding: 0.125rem 0.4rem;
-	background-color: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-muted));
-	color: var(--color-highlight);
 	font-size: 0.75rem;
 	font-weight: 600;
-	line-height: 1.2;
+}
+
+.restaurant-card__favorite {
+	border-color: color-mix(in srgb, var(--color-favorite) 65%, var(--color-border));
+	background-color: color-mix(in srgb, var(--color-favorite) 14%, var(--color-surface-muted));
+	color: var(--color-favorite);
+}
+
+.stale-menu-badge {
+	border-color: color-mix(in srgb, var(--color-highlight) 65%, var(--color-border));
+	background-color: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-muted));
+	color: var(--color-highlight);
 }
 
 .stale-menu-date {
