@@ -37,6 +37,7 @@
 	--color-text-muted: var(--color-grey-dark);
 	--color-border: var(--color-secondary);
 	--color-favorite: #ff7180;
+	--menu-compact-control-size: 2rem;
 }
 
 :root {
@@ -221,13 +222,10 @@ details.restaurant-card[open] > .restaurant-card__summary::before {
 	background-color: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
 }
 
-.menu-compact-label {
-	line-height: 2;
-}
-
 .menu-badge {
 	display: inline-flex;
 	align-items: center;
+	min-height: var(--menu-compact-control-size);
 	gap: 0.35rem;
 	border: 1px solid;
 	border-radius: 0.25rem;
@@ -264,6 +262,7 @@ details.restaurant-card[open] > .restaurant-card__summary::before {
 }
 
 .restaurant-card__external-link {
+	height: var(--menu-compact-control-size);
 	border-color: var(--color-border);
 	opacity: 0;
 	visibility: hidden;
