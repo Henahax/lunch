@@ -62,7 +62,7 @@
 			</span>
 		{/if}
 		{#if isStale}
-			<span class="menu-badge stale-menu-badge ml-auto shrink-0">
+			<span class="menu-badge stale-menu-badge shrink-0">
 				<i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
 				<span>Vorwoche</span>
 			</span>
@@ -74,7 +74,7 @@
 		rel="external noreferrer"
 		aria-label="Restaurantseite von {restaurant.restaurantName} öffnen"
 		title="Restaurantseite von {restaurant.restaurantName} öffnen"
-		class="ui-button restaurant-card__external-link absolute top-1 right-1 inline-flex size-8 items-center justify-center rounded border text-sm"
+		class="ui-button restaurant-card__external-link absolute top-1 right-1 inline-flex translate-y-px items-center justify-center rounded border text-sm"
 	>
 		<i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
 	</a>

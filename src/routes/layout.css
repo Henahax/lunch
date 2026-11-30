@@ -1,9 +1,11 @@
 @import 'tailwindcss';
 @import '@fortawesome/fontawesome-free/css/all.min.css';
 
-@plugin '@tailwindcss/typography';
-
 :root {
+	color-scheme: dark;
+	interpolate-size: allow-keywords;
+	font-family: 'Cabin', Arial, sans-serif;
+
 	--color-grey: #d5d5d5;
 	--color-grey-light: #e2e2e2;
 	--color-grey-dark: #9b9b9b;
@@ -38,12 +40,6 @@
 	--color-border: var(--color-secondary);
 	--color-favorite: #ff7180;
 	--menu-compact-control-size: 2rem;
-}
-
-:root {
-	color-scheme: dark;
-	interpolate-size: allow-keywords;
-	font-family: 'Cabin', Arial, sans-serif;
 }
 
 html {
@@ -262,7 +258,8 @@ details.restaurant-card[open] > .restaurant-card__summary::before {
 }
 
 .restaurant-card__external-link {
-	height: var(--menu-compact-control-size);
+	inline-size: var(--menu-compact-control-size);
+	block-size: var(--menu-compact-control-size);
 	border-color: var(--color-border);
 	opacity: 0;
 	visibility: hidden;
