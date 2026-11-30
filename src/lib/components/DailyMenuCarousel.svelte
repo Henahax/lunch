@@ -93,7 +93,9 @@
 							aria-current={!isStale && day.date === todayDate ? 'date' : undefined}
 						>
 							{day.name}
-							<span class="font-normal" class:stale-menu-date={isStale}>{day.label}</span>
+							<span class="menu-compact-label font-normal" class:stale-menu-date={isStale}
+								>{day.label}</span
+							>
 						</h5>
 						{#each dailyMenus.filter((menu) => menu.validFrom === day.date) as menu (menu.id)}
 							{#each menu.items as item (item.id)}
@@ -112,7 +114,7 @@
 										</p>{/if}
 									<div class="menu-item__name font-medium">{title}</div>
 									{#if matches.length > 0}
-										<p class="menu-item__favorite inline-flex items-center gap-1 rounded text-xs">
+						<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
 											<i class="fa-solid fa-heart" aria-hidden="true"></i>
 											Lieblingsgericht: {matches.join(', ')}
 										</p>

@@ -26,6 +26,18 @@
 		onToggle
 	}: Props = $props();
 	const weeklyMenus = $derived(restaurant.menus.filter((menu) => menu.menuType === 'weekly'));
+	const favoriteDishCount = $derived(
+		restaurant.menus.reduce(
+			(count, menu) =>
+				count +
+					menu.items.filter(
+						(item) =>
+							matchingFavorites(`${item.name} ${item.category ?? ''} ${item.description}`).length >
+							0
+					).length,
+			0
+		)
+	);
 </script>
 
 <details
@@ -37,8 +49,20 @@
 		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-10 text-xl font-bold"
 	>
 		<h3 class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</h3>
+		{#if favoriteDishCount > 0}
+			<span
+				class="menu-compact-label menu-badge restaurant-card__favorite shrink-0"
+				aria-label="{favoriteDishCount} {favoriteDishCount === 1
+					? 'Lieblingsgericht'
+					: 'Lieblingsgerichte'} enthalten"
+				title="Lieblingsgerichte enthalten"
+			>
+				<i class="fa-solid fa-heart" aria-hidden="true"></i>
+				<span aria-hidden="true">{favoriteDishCount}</span>
+			</span>
+		{/if}
 		{#if isStale}
-			<span class="stale-menu-badge ml-auto shrink-0">
+			<span class="menu-compact-label menu-badge stale-menu-badge ml-auto shrink-0">
 				<i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
 				<span>Vorwoche</span>
 			</span>
@@ -69,8 +93,8 @@
 			<section class="grid gap-1">
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
 					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
-					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
-						<span class:stale-menu-date={isStale}>
+					<p class="menu-compact-label menu-period inline-flex items-center gap-1 self-start text-xs">
+						<span class="menu-compact-label" class:stale-menu-date={isStale}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
 					</p>
@@ -90,7 +114,7 @@
 							{#if category}<p class="menu-item__category text-sm font-semibold">{category}</p>{/if}
 							<h5 class="menu-item__name font-semibold">{title}</h5>
 							{#if matches.length > 0}
-								<p class="menu-item__favorite text-xs">
+								<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
 									<i class="fa-solid fa-heart" aria-hidden="true"></i>
 									Lieblingsgericht: {matches.join(', ')}
 								</p>
