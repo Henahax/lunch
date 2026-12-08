@@ -84,16 +84,20 @@
 			>
 				{#each days as day (day.date)}
 					<div
-						class="menu-card menu-day flex min-w-0 snap-center flex-col gap-4 rounded-lg px-3 py-1.5 sm:snap-none"
-						class:menu-day--today={!isStale && day.date === todayDate}
-						class:opacity-60={day.date !== todayDate}
+						class={[
+							'menu-card menu-day flex min-w-0 snap-center flex-col gap-4 rounded-lg px-3 py-1.5 sm:snap-none',
+							{
+								'menu-day--today': !isStale && day.date === todayDate,
+								'opacity-60': day.date !== todayDate
+							}
+						]}
 					>
 						<h5
 							class="menu-day__title font-semibold capitalize"
 							aria-current={!isStale && day.date === todayDate ? 'date' : undefined}
 						>
 							{day.name}
-							<span class="font-normal" class:stale-menu-date={isStale}>{day.label}</span>
+							<span class={['font-normal', { 'stale-menu-date': isStale }]}>{day.label}</span>
 						</h5>
 						{#each dailyMenus.filter((menu) => menu.validFrom === day.date) as menu (menu.id)}
 							{#each menu.items as item (item.id)}
@@ -104,15 +108,17 @@
 									`${item.name} ${item.category ?? ''} ${item.description}`
 								)}
 								<div
-									class="menu-item menu-item--daily"
-									class:menu-item--favorite={matches.length > 0}
+									class={[
+										'menu-item menu-item--daily',
+										{ 'menu-item--favorite': matches.length > 0 }
+									]}
 								>
 									{#if category}<p class="menu-item__category text-sm font-semibold">
 											{category}
 										</p>{/if}
 									<div class="menu-item__name font-medium">{title}</div>
 									{#if matches.length > 0}
-						<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
+										<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
 											<i class="fa-solid fa-heart" aria-hidden="true"></i>
 											Lieblingsgericht: {matches.join(', ')}
 										</p>
@@ -135,8 +141,10 @@
 					type="button"
 					onclick={() => scrollDays(-1)}
 					disabled={!canScrollBackward}
-					class="carousel-chevron pointer-events-auto absolute top-0 left-0 inline-flex size-9 items-center justify-center"
-					class:carousel-chevron--hidden={!canScrollBackward}
+					class={[
+						'carousel-chevron pointer-events-auto absolute top-0 left-0 inline-flex size-9 items-center justify-center',
+						{ 'carousel-chevron--hidden': !canScrollBackward }
+					]}
 					aria-label="Vorheriger Tag"
 					aria-controls="daily-menu-carousel-{restaurant.slug}"
 					title="Vorheriger Tag"
@@ -147,8 +155,10 @@
 					type="button"
 					onclick={() => scrollDays(1)}
 					disabled={!canScrollForward}
-					class="carousel-chevron pointer-events-auto absolute top-0 right-0 inline-flex size-9 items-center justify-center"
-					class:carousel-chevron--hidden={!canScrollForward}
+					class={[
+						'carousel-chevron pointer-events-auto absolute top-0 right-0 inline-flex size-9 items-center justify-center',
+						{ 'carousel-chevron--hidden': !canScrollForward }
+					]}
 					aria-label="Nächster Tag"
 					aria-controls="daily-menu-carousel-{restaurant.slug}"
 					title="Nächster Tag"

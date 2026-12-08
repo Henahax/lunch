@@ -30,11 +30,10 @@
 		restaurant.menus.reduce(
 			(count, menu) =>
 				count +
-					menu.items.filter(
-						(item) =>
-							matchingFavorites(`${item.name} ${item.category ?? ''} ${item.description}`).length >
-							0
-					).length,
+				menu.items.filter(
+					(item) =>
+						matchingFavorites(`${item.name} ${item.category ?? ''} ${item.description}`).length > 0
+				).length,
 			0
 		)
 	);
@@ -94,7 +93,7 @@
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
 					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
 					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
-						<span class:stale-menu-date={isStale}>
+						<span class={{ 'stale-menu-date': isStale }}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
 					</p>
@@ -108,8 +107,10 @@
 							`${item.name} ${item.category ?? ''} ${item.description}`
 						)}
 						<div
-							class="menu-card menu-item menu-item--weekly flex flex-col rounded px-3 py-1.5"
-							class:menu-item--favorite={matches.length > 0}
+							class={[
+								'menu-card menu-item menu-item--weekly flex flex-col rounded px-3 py-1.5',
+								{ 'menu-item--favorite': matches.length > 0 }
+							]}
 						>
 							{#if category}<p class="menu-item__category text-sm font-semibold">{category}</p>{/if}
 							<h5 class="menu-item__name font-semibold">{title}</h5>
