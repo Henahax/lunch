@@ -36,6 +36,7 @@ jobs:
       - name: Build application
         run: npm run build
         env:
+          NODE_ENV: production
           # SvelteKit validates required env vars while building; this value is not used at runtime.
           DATABASE_URL: /tmp/lunch-build.db
 

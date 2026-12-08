@@ -2,6 +2,7 @@
 	interface Props {
 		dialog?: HTMLDialogElement | null;
 		favorites: string[];
+		favoriteIds: number[];
 		favoriteReminderEnabled: boolean[];
 		favoritesStorageWarning: string;
 		getFavoritePlaceholder: (index: number) => string;
@@ -14,6 +15,7 @@
 	let {
 		dialog = $bindable(null),
 		favorites,
+		favoriteIds,
 		favoriteReminderEnabled,
 		favoritesStorageWarning,
 		getFavoritePlaceholder,
@@ -52,7 +54,7 @@
 			</button>
 		</header>
 		<div class="grid content-start gap-4 overflow-y-auto p-5">
-			{#each favorites as favorite, index (index)}
+			{#each favorites as favorite, index (favoriteIds[index])}
 				<div class="flex items-end gap-2">
 					<label class="grid grow gap-1 text-sm font-medium">
 						<span>Gericht {index + 1}</span>

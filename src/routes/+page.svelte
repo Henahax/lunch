@@ -43,6 +43,8 @@
 	// svelte-ignore state_referenced_locally
 	let hasMobileAccordionPreference = $state(data.hasMobileAccordionPreference);
 	let favorites = $state(['']);
+	let nextFavoriteId = 1;
+	let favoriteIds = $state([0]);
 	let favoriteReminderEnabled = $state([false]);
 	let shuffledFavoriteSuggestions = $state<string[]>([]);
 	let hiddenRestaurantIds = $state<string[]>([]);
@@ -51,7 +53,7 @@
 	let refreshPromise: Promise<void> | null = null;
 	const favoriteCount = $derived(favorites.filter((favorite) => favorite.trim()).length);
 	const orderedRestaurants = $derived(
-		[...data.restaurants].sort((left, right) => {
+		data.restaurants.toSorted((left, right) => {
 			const leftIndex = restaurantOrder.indexOf(left.slug);
 			const rightIndex = restaurantOrder.indexOf(right.slug);
 			return (
@@ -209,16 +211,19 @@
 
 	function addFavorite() {
 		favorites.push('');
+		favoriteIds.push(nextFavoriteId++);
 		favoriteReminderEnabled.push(false);
 	}
 
 	function removeFavorite(index: number) {
 		favorites = favorites.filter((_, favoriteIndex) => favoriteIndex !== index);
+		favoriteIds = favoriteIds.filter((_, favoriteIndex) => favoriteIndex !== index);
 		favoriteReminderEnabled = favoriteReminderEnabled.filter(
 			(_, favoriteIndex) => favoriteIndex !== index
 		);
 		if (favorites.length === 0) {
 			favorites = [''];
+			favoriteIds = [nextFavoriteId++];
 			favoriteReminderEnabled = [false];
 		}
 		persistFavorites();
@@ -504,6 +509,7 @@
 					(favorite): favorite is string => typeof favorite === 'string'
 				);
 				favorites = savedFavorites.length > 0 ? savedFavorites : [''];
+				favoriteIds = favorites.map(() => nextFavoriteId++);
 			}
 			const storedReminders = localStorage.getItem(favoriteRemindersStorageKey);
 			const parsedReminders: unknown = storedReminders ? JSON.parse(storedReminders) : null;
@@ -552,6 +558,7 @@
 		<FavoritesDrawer
 			bind:dialog={favoriteDialog}
 			{favorites}
+			{favoriteIds}
 			{favoriteReminderEnabled}
 			{favoritesStorageWarning}
 			{getFavoritePlaceholder}
