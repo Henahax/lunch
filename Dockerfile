@@ -12,7 +12,7 @@ RUN npm ci
 COPY . .
 # SvelteKit validates required env vars during build; the runtime container supplies the real path.
 ENV DATABASE_URL=/tmp/lunch-build.db
-RUN npm run build
+RUN NODE_ENV=production npm run build
 RUN npm prune --omit=dev --ignore-scripts
 
 FROM node:24-bookworm-slim AS runtime
