@@ -165,6 +165,11 @@
 		infoDialog?.showModal();
 	}
 
+	function openFavorites() {
+		favoriteDialog?.showModal();
+		favoriteDialog?.querySelector<HTMLInputElement>('input[type="text"]')?.focus();
+	}
+
 	function persistFavoriteReminders() {
 		try {
 			localStorage.setItem(
@@ -549,7 +554,7 @@
 		totalRestaurantCount={data.restaurants.length}
 		weekNumber={getCalendarWeek(new SvelteDate(`${todayDate}T00:00:00Z`))}
 		dateLabel={formatDate(todayDate)}
-		onOpenFavorites={() => favoriteDialog?.showModal()}
+		onOpenFavorites={openFavorites}
 		onOpenRestaurants={() => restaurantDialog?.showModal()}
 		onOpenInfo={openInfo}
 	/>
