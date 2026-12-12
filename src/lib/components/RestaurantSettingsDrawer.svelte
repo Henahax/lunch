@@ -49,10 +49,10 @@
 	<div class="drawer-panel flex h-full flex-col border-0 sm:border-r">
 		<header class="drawer-header flex items-start justify-between gap-4 border-b p-5">
 			<div>
-				<h2 id="restaurants-title" class="text-2xl font-semibold">
+				<h2 id="restaurants-title" class="text-xl font-bold text-white sm:text-2xl">
 					Angezeigte Imbisse & Restaurants
 				</h2>
-				<p class="mt-2 text-sm">
+				<p class="mt-1.5 text-sm text-[var(--color-text-muted)]">
 					Zum Sortieren ziehen oder Pfeile nutzen. Häkchen zeigt oder verbirgt Restaurants.
 				</p>
 			</div>
@@ -60,7 +60,7 @@
 				type="button"
 				onclick={() => dialog?.close()}
 				aria-label="Drawer schließen"
-				class="ui-button rounded border px-3 py-2"
+				class="ui-button inline-flex size-9 shrink-0 items-center justify-center rounded-lg border"
 			>
 				<i class="fa-solid fa-xmark" aria-hidden="true"></i>
 			</button>
@@ -74,10 +74,13 @@
 						ondragover={(event) => event.preventDefault()}
 						ondrop={(event) => dropRestaurant(event, restaurant.slug)}
 						ondragend={() => (draggingRestaurantSlug = null)}
-						class="restaurant-sort-row flex items-center gap-2 rounded border p-2"
+						class="restaurant-sort-row flex items-center gap-2 rounded-lg border px-3 py-2.5"
 					>
-						<i class="fa-solid fa-grip-vertical cursor-grab px-1" aria-hidden="true"></i>
-						<label class="flex min-w-0 grow items-center gap-3">
+						<i
+							class="fa-solid fa-grip-vertical cursor-grab px-1 text-[var(--color-text-muted)]"
+							aria-hidden="true"
+						></i>
+						<label class="flex min-w-0 grow items-center gap-3 text-sm font-medium text-white">
 							<input
 								type="checkbox"
 								checked={!hiddenRestaurantIds.includes(restaurant.id)}
@@ -90,7 +93,7 @@
 							onclick={() => onMoveRestaurantBy(restaurant.slug, -1)}
 							aria-label="{restaurant.restaurantName} nach oben verschieben"
 							disabled={index === 0}
-							class="ui-button rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+							class="ui-button inline-flex size-8 items-center justify-center rounded-lg border text-xs disabled:cursor-not-allowed disabled:opacity-35"
 						>
 							<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
 						</button>
@@ -99,7 +102,7 @@
 							onclick={() => onMoveRestaurantBy(restaurant.slug, 1)}
 							aria-label="{restaurant.restaurantName} nach unten verschieben"
 							disabled={index === orderedRestaurants.length - 1}
-							class="ui-button rounded border px-2 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+							class="ui-button inline-flex size-8 items-center justify-center rounded-lg border text-xs disabled:cursor-not-allowed disabled:opacity-35"
 						>
 							<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
 						</button>

@@ -547,7 +547,7 @@
 	});
 </script>
 
-<div class="mx-auto flex min-h-dvh w-full max-w-screen-2xl min-w-0 flex-col gap-2">
+<div class="mx-auto flex min-h-dvh w-full max-w-screen-2xl min-w-0 flex-col">
 	<PageHeader
 		{favoriteCount}
 		visibleRestaurantCount={selectedRestaurants.length}
@@ -559,7 +559,7 @@
 		onOpenInfo={openInfo}
 	/>
 
-	<main class="flex min-w-0 flex-1 flex-col gap-2 p-2">
+	<main class="flex min-w-0 flex-1 flex-col gap-2.5 px-2 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
 		<FavoritesDrawer
 			bind:dialog={favoriteDialog}
 			{favorites}
@@ -588,12 +588,18 @@
 			{isStale}
 		/>
 
-		<section class="grid min-w-0 grow content-start gap-1.5">
-			<h2 class="px-2 text-2xl">Imbisse & Restaurants</h2>
+		<section class="grid min-w-0 grow content-start gap-2">
+			<h2 class="px-1 text-lg font-bold tracking-tight text-white sm:text-xl">
+				Imbisse & Restaurants
+			</h2>
 			{#if selectedRestaurants.length === 0}
-				<p>Aktuell werden keine Imbisse & Restaurants angezeigt.</p>
+				<p class="px-1 text-sm text-[var(--color-text-muted)]">
+					Aktuell werden keine Imbisse & Restaurants angezeigt.
+				</p>
 			{:else if visibleRestaurants.length === 0}
-				<p>Für die ausgewählten Imbisse & Restaurants liegen derzeit keine Menüs vor.</p>
+				<p class="px-1 text-sm text-[var(--color-text-muted)]">
+					Für die ausgewählten Imbisse & Restaurants liegen derzeit keine Menüs vor.
+				</p>
 			{:else}
 				{#each visibleRestaurants as restaurant (restaurant.id)}
 					{@const hasStaleMenu = data.staleMenuSlugs.includes(restaurant.slug)}
@@ -614,12 +620,12 @@
 				{/each}
 			{/if}
 			{#if failedMenuRestaurants.length > 0}
-				<p class="px-2 text-sm text-gray-500" aria-live="polite">
+				<p class="px-1 text-sm text-[var(--color-text-muted)]" aria-live="polite">
 					Der Import für {failedMenuRestaurants.join(', ')} ist fehlgeschlagen; aktuelle Menüdaten fehlen.
 				</p>
 			{/if}
 			{#if pendingMenuRestaurants.length > 0}
-				<p class="px-2 text-sm text-gray-500" aria-live="polite">
+				<p class="px-1 text-sm text-[var(--color-text-muted)]" aria-live="polite">
 					Das aktuelle Menü von {pendingMenuRestaurants.join(', ')} liegt noch nicht vor.
 				</p>
 			{/if}
@@ -631,15 +637,15 @@
 			onToggle={toggleOtherRestaurants}
 		/>
 	</main>
-	<footer class="flex p-4 text-xs">
+	<footer class="flex items-center border-t border-white/6 px-4 py-2.5 text-xs">
 		<span class="grow text-center">© {currentYear} henahax.net</span>
 		<a
-			class="flex items-center gap-1"
+			class="flex items-center gap-1.5"
 			href="https://github.com/Henahax/lunch"
 			target="_blank"
 			rel="noopener noreferrer"
 		>
-			<i class="fa-brands fa-github"></i>
+			<i class="fa-brands fa-github" aria-hidden="true"></i>
 			<span>Source</span>
 		</a>
 	</footer>

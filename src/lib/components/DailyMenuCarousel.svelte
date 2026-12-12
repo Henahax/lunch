@@ -68,9 +68,9 @@
 </script>
 
 {#if dailyMenus.length > 0}
-	<section class="grid gap-1">
-		<div class="flex items-center gap-2 px-1">
-			<h4 class="menu-section-title text-lg font-semibold">Tagesgerichte</h4>
+	<section class="grid gap-1.5">
+		<div class="flex items-center gap-2 px-0.5">
+			<h4 class="menu-section-title text-sm font-semibold sm:text-base">Tagesgerichte</h4>
 			{#if isStale}<span class="stale-menu-age">Vorwoche</span>{/if}
 		</div>
 		<div class="relative min-w-0">
@@ -80,24 +80,36 @@
 				role="region"
 				aria-label="Tagesgerichte nach Wochentag"
 				onscroll={updateScrollButtons}
-				class="daily-menu-carousel grid min-w-0 snap-x snap-mandatory auto-cols-[90%] grid-flow-col gap-1.5 overflow-x-auto overscroll-x-contain sm:snap-none sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5"
+				class="daily-menu-carousel grid min-w-0 snap-x snap-mandatory auto-cols-[88%] grid-flow-col gap-2 overflow-x-auto overscroll-x-contain sm:snap-none sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5"
 			>
 				{#each days as day (day.date)}
+					{@const isToday = !isStale && day.date === todayDate}
 					<div
 						class={[
-							'menu-card menu-day flex min-w-0 snap-center flex-col gap-4 rounded-lg px-3 py-1.5 sm:snap-none',
+							'menu-card menu-day flex min-w-0 snap-center flex-col gap-2 rounded-lg p-2.5 sm:snap-none sm:p-3',
 							{
-								'menu-day--today': !isStale && day.date === todayDate,
-								'opacity-60': day.date !== todayDate
+								'menu-day--today': isToday,
+								'menu-day--muted': !isToday && day.date !== todayDate
 							}
 						]}
 					>
 						<h5
-							class="menu-day__title font-semibold capitalize"
-							aria-current={!isStale && day.date === todayDate ? 'date' : undefined}
+							class="menu-day__title flex items-center justify-between gap-2 text-sm font-semibold capitalize"
+							aria-current={isToday ? 'date' : undefined}
 						>
-							{day.name}
-							<span class={['font-normal', { 'stale-menu-date': isStale }]}>{day.label}</span>
+							<span class="truncate">
+								{day.name}
+								<span class={['font-normal tabular-nums', { 'stale-menu-date': isStale }]}>
+									{day.label}
+								</span>
+							</span>
+							{#if isToday}
+								<span
+									class="today-badge shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
+								>
+									Heute
+								</span>
+							{/if}
 						</h5>
 						{#each dailyMenus.filter((menu) => menu.validFrom === day.date) as menu (menu.id)}
 							{#each menu.items as item (item.id)}
@@ -109,61 +121,69 @@
 								)}
 								<div
 									class={[
-										'menu-item menu-item--daily',
+										'menu-item menu-item--daily space-y-0.5',
 										{ 'menu-item--favorite': matches.length > 0 }
 									]}
 								>
-									{#if category}<p class="menu-item__category text-sm font-semibold">
+									{#if category}
+										<p class="menu-item__category text-[0.7rem] font-semibold uppercase">
 											{category}
-										</p>{/if}
-									<div class="menu-item__name font-medium">{title}</div>
-									{#if matches.length > 0}
-										<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
-											<i class="fa-solid fa-heart" aria-hidden="true"></i>
-											Lieblingsgericht: {matches.join(', ')}
 										</p>
 									{/if}
-									{#if description}<p class="menu-item__description text-xs">
+									<div class="menu-item__name text-sm leading-snug font-medium text-white">
+										{title}
+									</div>
+									{#if matches.length > 0}
+										<p
+											class="menu-item__favorite inline-flex items-center gap-1 text-xs font-medium"
+										>
+											<i class="fa-solid fa-heart" aria-hidden="true"></i>
+											<span>Lieblingsgericht: {matches.join(', ')}</span>
+										</p>
+									{/if}
+									{#if description}
+										<p class="menu-item__description text-xs leading-snug">
 											{description}
-										</p>{/if}
+										</p>
+									{/if}
 								</div>
 							{/each}
 						{:else}
-							<p class="menu-item__empty text-sm">Kein Tagesgericht angegeben</p>
+							<p class="menu-item__empty text-xs">Kein Tagesgericht angegeben</p>
 						{/each}
 					</div>
 				{/each}
 			</div>
 			<div
-				class="pointer-events-none absolute -inset-x-2 top-1/2 z-10 h-9 -translate-y-1/2 sm:hidden"
+				class="pointer-events-none absolute -inset-x-1 top-1/2 z-10 h-9 -translate-y-1/2 sm:hidden"
 			>
 				<button
 					type="button"
 					onclick={() => scrollDays(-1)}
 					disabled={!canScrollBackward}
 					class={[
-						'carousel-chevron pointer-events-auto absolute top-0 left-0 inline-flex size-9 items-center justify-center',
+						'carousel-chevron pointer-events-auto absolute top-0 left-0 inline-flex size-9 items-center justify-center rounded-full',
 						{ 'carousel-chevron--hidden': !canScrollBackward }
 					]}
 					aria-label="Vorheriger Tag"
 					aria-controls="daily-menu-carousel-{restaurant.slug}"
 					title="Vorheriger Tag"
 				>
-					<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+					<i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
 				</button>
 				<button
 					type="button"
 					onclick={() => scrollDays(1)}
 					disabled={!canScrollForward}
 					class={[
-						'carousel-chevron pointer-events-auto absolute top-0 right-0 inline-flex size-9 items-center justify-center',
+						'carousel-chevron pointer-events-auto absolute top-0 right-0 inline-flex size-9 items-center justify-center rounded-full',
 						{ 'carousel-chevron--hidden': !canScrollForward }
 					]}
 					aria-label="Nächster Tag"
 					aria-controls="daily-menu-carousel-{restaurant.slug}"
 					title="Nächster Tag"
 				>
-					<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+					<i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
 				</button>
 			</div>
 		</div>

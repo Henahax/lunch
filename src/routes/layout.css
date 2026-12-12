@@ -38,6 +38,8 @@
 	--color-text: var(--color-grey-light);
 	--color-text-muted: var(--color-grey-dark);
 	--color-border: var(--color-secondary);
+	--color-border-subtle: rgba(255, 255, 255, 0.08);
+	--color-border-strong: color-mix(in srgb, var(--color-secondary) 50%, transparent);
 	--color-favorite: #ff7180;
 	--menu-compact-control-size: 2rem;
 }
@@ -45,7 +47,7 @@
 html {
 	scrollbar-gutter: stable;
 	scrollbar-width: thin;
-	scrollbar-color: var(--color-secondary) var(--color-background);
+	scrollbar-color: var(--color-industrial-dark) var(--color-background);
 }
 
 html::-webkit-scrollbar {
@@ -59,7 +61,7 @@ html::-webkit-scrollbar-track {
 html::-webkit-scrollbar-thumb {
 	border: 0.125rem solid var(--color-background);
 	border-radius: 9999px;
-	background-color: var(--color-secondary);
+	background-color: var(--color-industrial-dark);
 }
 
 html::-webkit-scrollbar-thumb:hover {
@@ -69,21 +71,32 @@ html::-webkit-scrollbar-thumb:hover {
 body {
 	background-color: var(--color-background);
 	color: var(--color-text);
+	-webkit-font-smoothing: antialiased;
 }
 
 .page-header {
 	position: sticky;
 	top: 0;
 	z-index: 20;
-	background-color: var(--color-background);
+	background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--color-border-subtle);
 	color: var(--color-text);
 }
 
+.header-meta-pill {
+	border: 1px solid var(--color-border-subtle);
+	background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}
+
 .ui-button {
-	border-color: var(--color-border);
-	background-color: var(--color-surface);
+	border-color: var(--color-border-subtle);
+	background-color: color-mix(in srgb, var(--color-surface) 90%, white 3%);
 	color: var(--color-text);
-	box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.25);
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.25),
+		inset 0 1px 0 rgba(255, 255, 255, 0.04);
 	transition:
 		box-shadow 150ms ease,
 		border-color 150ms ease,
@@ -91,20 +104,26 @@ body {
 		color 150ms ease;
 }
 
-.ui-button:hover {
-	border-color: var(--color-primary-light);
-	background-color: color-mix(in srgb, var(--color-surface-muted) 80%, white);
+.ui-button:hover:not(:disabled) {
+	border-color: color-mix(in srgb, var(--color-primary-light) 55%, transparent);
+	background-color: var(--color-surface-muted);
 	color: #ffffff;
 	box-shadow:
-		0 0.25rem 0.75rem -0.0625rem rgba(0, 0, 0, 0.4),
-		0 0 0.75rem -0.0625rem color-mix(in srgb, var(--color-primary-light) 45%, transparent);
+		0 4px 12px -2px rgba(0, 0, 0, 0.35),
+		0 0 12px -3px color-mix(in srgb, var(--color-primary-light) 35%, transparent),
+		inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ui-button:active:not(:disabled) {
+	background-color: color-mix(in srgb, var(--color-surface-muted) 85%, black);
 }
 
 .info-hint {
 	display: none;
-	border-color: var(--color-accent);
+	border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border-subtle));
 	background-color: var(--color-surface);
 	color: var(--color-text);
+	box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
 }
 
 .info-hint:is(:popover-open, .\:popover-open) {
@@ -142,56 +161,70 @@ body {
 #info-hint:popover-open ~ .info-button-anchor {
 	border-color: var(--color-accent);
 	color: var(--color-accent);
-	box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--color-accent) 45%, transparent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .ui-input {
-	border-color: var(--color-border);
+	border-color: var(--color-border-strong);
 	background-color: var(--color-background);
 	color: var(--color-text);
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease;
+}
+
+.ui-input:focus {
+	outline: none;
+	border-color: var(--color-primary-light);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 25%, transparent);
 }
 
 .drawer {
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
 	background-color: var(--color-surface);
 	color: var(--color-text);
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
 }
 
 .drawer-panel {
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
 }
 
 .drawer-header {
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
 }
 
 .restaurant-card {
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
 	background-color: var(--color-surface);
 	color: var(--color-text);
 	box-shadow:
-		0 0.25rem 1.25rem -0.125rem rgba(0, 0, 0, 0.45),
-		inset 0 0.0625rem 0 0 rgba(255, 255, 255, 0.06);
+		0 4px 20px -4px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 	transition:
 		box-shadow 200ms ease,
 		border-color 200ms ease;
 }
 
 .restaurant-card:hover {
-	border-color: color-mix(in srgb, var(--color-primary-light) 60%, var(--color-border));
+	border-color: color-mix(in srgb, var(--color-primary-light) 40%, var(--color-border-subtle));
 	box-shadow:
-		0 0.375rem 1.5rem -0.125rem rgba(0, 0, 0, 0.55),
-		0 0 1rem -0.25rem color-mix(in srgb, var(--color-primary) 30%, transparent),
-		inset 0 0.0625rem 0 0 rgba(255, 255, 255, 0.1);
+		0 8px 24px -4px rgba(0, 0, 0, 0.5),
+		0 0 16px -6px color-mix(in srgb, var(--color-primary) 25%, transparent),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .restaurant-card__summary {
 	color: var(--color-text);
-	border-radius: 0.375rem 0.375rem 0 0;
+	border-radius: 0.75rem;
 	list-style: none;
 	transition:
 		color 150ms ease,
 		background-color 150ms ease;
+}
+
+details.restaurant-card[open] > .restaurant-card__summary {
+	border-radius: 0.75rem 0.75rem 0 0;
 }
 
 .restaurant-card__summary::-webkit-details-marker {
@@ -199,73 +232,91 @@ body {
 }
 
 .restaurant-card__summary::before {
-	content: '+';
-	display: inline-block;
-	width: 1em;
-	font-weight: 700;
-	font-size: 1.5rem;
-	text-align: center;
-	color: var(--color-text-muted);
-	transition: color 150ms ease;
+	content: '';
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	flex-shrink: 0;
+	background-color: var(--color-text-muted);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E")
+		no-repeat center / contain;
+	rotate: -90deg;
+	transition: background-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.restaurant-card__summary::before {
+		transition:
+			rotate 200ms ease,
+			background-color 150ms ease;
+	}
 }
 
 details.restaurant-card[open] > .restaurant-card__summary::before {
-	content: '\2212'; /* minus sign */
+	rotate: 0deg;
+	background-color: var(--color-primary-light);
 }
 
 .restaurant-card__summary:hover {
 	color: #ffffff;
-	background-color: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
+	background-color: color-mix(in srgb, var(--color-surface-muted) 45%, transparent);
+}
+
+.restaurant-card__summary:hover::before {
+	background-color: #ffffff;
 }
 
 .menu-badge {
 	display: inline-flex;
 	align-items: center;
-	min-height: var(--menu-compact-control-size);
-	gap: 0.35rem;
+	min-height: 1.5rem;
+	gap: 0.3rem;
 	border: 1px solid;
-	border-radius: 0.25rem;
-	padding: 0.125rem 0.4rem;
-	font-size: 0.75rem;
+	border-radius: 9999px;
+	padding: 0.1rem 0.5rem;
+	font-size: 0.7rem;
 	font-weight: 600;
+	line-height: 1;
 }
 
 .restaurant-card__favorite {
-	border-color: color-mix(in srgb, var(--color-favorite) 65%, var(--color-border));
-	background-color: color-mix(in srgb, var(--color-favorite) 14%, var(--color-surface-muted));
+	border-color: color-mix(in srgb, var(--color-favorite) 45%, transparent);
+	background-color: color-mix(in srgb, var(--color-favorite) 12%, var(--color-surface-muted));
 	color: var(--color-favorite);
 }
 
 .stale-menu-badge {
-	border-color: color-mix(in srgb, var(--color-highlight) 65%, var(--color-border));
-	background-color: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-muted));
+	border-color: color-mix(in srgb, var(--color-highlight) 45%, transparent);
+	background-color: color-mix(in srgb, var(--color-highlight) 12%, var(--color-surface-muted));
 	color: var(--color-highlight);
 }
 
 .stale-menu-date {
-	border: 1px solid color-mix(in srgb, var(--color-highlight) 55%, transparent);
-	border-radius: 0.2rem;
-	padding: 0.1rem 0.35rem;
-	background-color: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-muted));
+	border: 1px solid color-mix(in srgb, var(--color-highlight) 40%, transparent);
+	border-radius: 9999px;
+	padding: 0.1rem 0.5rem;
+	background-color: color-mix(in srgb, var(--color-highlight) 10%, var(--color-surface-muted));
 	color: var(--color-highlight);
 	font-weight: 600;
 }
 
 .stale-menu-age {
 	color: var(--color-highlight);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	font-weight: 600;
 }
 
 .restaurant-card__external-link {
 	inline-size: var(--menu-compact-control-size);
 	block-size: var(--menu-compact-control-size);
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
 	opacity: 0;
 	visibility: hidden;
 	transition:
 		opacity 200ms ease,
-		visibility 200ms allow-discrete;
+		visibility 200ms allow-discrete,
+		border-color 150ms ease,
+		background-color 150ms ease,
+		color 150ms ease;
 }
 
 details.restaurant-card[open] > .restaurant-card__external-link {
@@ -273,38 +324,59 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 	visibility: visible;
 }
 
-.restaurant-card__external-link:hover {
-	border-color: var(--color-primary-light);
-	background-color: color-mix(in srgb, var(--color-surface-muted) 75%, white);
-	color: #ffffff;
-}
-
 .menu-section-title {
 	color: var(--color-primary-light);
+	letter-spacing: 0.01em;
 }
 
 .menu-card {
-	background-color: var(--color-surface-muted);
-	border: 0.0625rem solid color-mix(in srgb, var(--color-border) 40%, transparent);
-	box-shadow: 0 0.125rem 0.5rem -0.0625rem rgba(0, 0, 0, 0.25);
+	background-color: color-mix(in srgb, var(--color-surface-muted) 75%, var(--color-surface));
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.2);
 	transition:
 		box-shadow 200ms ease,
 		border-color 200ms ease,
-		transform 150ms ease;
+		background-color 200ms ease;
 }
 
 .menu-card:hover {
-	border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
+	border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-subtle));
+	background-color: var(--color-surface-muted);
 	box-shadow:
-		0 0.25rem 0.75rem -0.0625rem rgba(0, 0, 0, 0.4),
-		0 0 0.625rem -0.125rem color-mix(in srgb, var(--color-accent) 20%, transparent);
+		0 4px 12px -2px rgba(0, 0, 0, 0.35),
+		0 0 12px -4px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.menu-day--muted {
+	opacity: 0.76;
+	transition:
+		opacity 150ms ease,
+		box-shadow 200ms ease,
+		border-color 200ms ease,
+		background-color 200ms ease;
+}
+
+.menu-day--muted:hover {
+	opacity: 1;
 }
 
 .menu-day--today {
-	border-color: var(--color-border);
+	border-color: color-mix(in srgb, var(--color-highlight) 45%, var(--color-border-subtle));
+	background-color: color-mix(in srgb, var(--color-highlight) 6%, var(--color-surface-muted));
 	box-shadow:
-		0 0.1875rem 0.625rem -0.0625rem rgba(0, 0, 0, 0.35),
-		inset 0 0.0625rem 0 0 rgba(255, 255, 255, 0.04);
+		0 4px 14px -2px rgba(0, 0, 0, 0.35),
+		0 0 16px -6px color-mix(in srgb, var(--color-highlight) 25%, transparent),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.menu-day--today:hover {
+	border-color: color-mix(in srgb, var(--color-highlight) 70%, transparent);
+}
+
+.today-badge {
+	border: 1px solid color-mix(in srgb, var(--color-highlight) 45%, transparent);
+	background-color: color-mix(in srgb, var(--color-highlight) 14%, transparent);
+	color: var(--color-highlight);
 }
 
 .daily-menu-carousel {
@@ -317,20 +389,26 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 
 .carousel-chevron {
 	color: var(--color-text);
-	background-color: transparent;
+	background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+	border: 1px solid var(--color-border-subtle);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 	transition:
 		color 150ms ease,
+		border-color 150ms ease,
 		opacity 180ms ease,
 		visibility 0s linear;
 }
 
 .carousel-chevron:hover:not(:disabled) {
-	color: var(--color-primary-light);
+	color: #ffffff;
+	border-color: var(--color-primary-light);
 }
 
 .carousel-chevron:focus-visible {
-	outline: 0.125rem solid var(--color-highlight);
-	outline-offset: 0.125rem;
+	outline: 2px solid var(--color-highlight);
+	outline-offset: 2px;
 }
 
 .carousel-chevron:disabled {
@@ -350,18 +428,18 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 }
 
 .menu-day--today .menu-day__title {
-	border-block-end: 0.125rem solid var(--color-highlight);
-	padding-block-end: 0.35rem;
+	color: #ffffff;
+	border-block-end: 1px solid color-mix(in srgb, var(--color-highlight) 45%, transparent);
+	padding-block-end: 0.45rem;
 }
 
 .menu-item--favorite {
-	border-radius: 0.375rem;
-	border: 0.0625rem solid color-mix(in srgb, var(--color-favorite) 50%, transparent);
-	background-color: color-mix(in srgb, var(--color-favorite) 8%, var(--color-surface-muted));
+	border-radius: 0.5rem;
+	border: 1px solid color-mix(in srgb, var(--color-favorite) 45%, transparent);
+	background-color: color-mix(in srgb, var(--color-favorite) 9%, var(--color-surface-muted));
 	box-shadow:
-		0 0.125rem 0.5rem rgba(0, 0, 0, 0.2),
-		0 0 0.875rem -0.0625rem color-mix(in srgb, var(--color-favorite) 35%, transparent),
-		inset 0 0 0.375rem -0.0625rem color-mix(in srgb, var(--color-favorite) 15%, transparent);
+		0 2px 8px rgba(0, 0, 0, 0.2),
+		0 0 14px -4px color-mix(in srgb, var(--color-favorite) 30%, transparent);
 	transition:
 		box-shadow 200ms ease,
 		border-color 200ms ease;
@@ -372,15 +450,15 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 }
 
 .menu-item--favorite:hover {
-	border-color: var(--color-favorite);
+	border-color: color-mix(in srgb, var(--color-favorite) 75%, transparent);
 	box-shadow:
-		0 0.1875rem 0.75rem rgba(0, 0, 0, 0.3),
-		0 0 1.125rem 0 color-mix(in srgb, var(--color-favorite) 45%, transparent),
-		inset 0 0 0.5rem 0 color-mix(in srgb, var(--color-favorite) 20%, transparent);
+		0 4px 12px rgba(0, 0, 0, 0.3),
+		0 0 18px -2px color-mix(in srgb, var(--color-favorite) 40%, transparent);
 }
 
 .menu-item__category {
 	color: var(--color-accent);
+	letter-spacing: 0.03em;
 }
 
 .menu-item__description,
@@ -394,7 +472,15 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 }
 
 .restaurant-sort-row {
-	border-color: var(--color-border);
+	border-color: var(--color-border-subtle);
+	background-color: color-mix(in srgb, var(--color-surface-muted) 75%, var(--color-surface));
+	transition:
+		border-color 150ms ease,
+		background-color 150ms ease;
+}
+
+.restaurant-sort-row:hover {
+	border-color: var(--color-border-strong);
 	background-color: var(--color-surface-muted);
 }
 
@@ -403,20 +489,26 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 }
 
 :focus-visible {
-	outline: 1px solid var(--color-highlight);
+	outline: 2px solid var(--color-highlight);
+	outline-offset: 2px;
 }
 
 @supports selector(details::details-content) {
 	details::details-content {
 		block-size: 0;
 		overflow: clip;
-		transition:
-			block-size 250ms ease,
-			content-visibility 250ms allow-discrete;
 	}
 
 	details[open]::details-content {
 		block-size: auto;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		details::details-content {
+			transition:
+				block-size 250ms ease,
+				content-visibility 250ms allow-discrete;
+		}
 	}
 }
 
@@ -432,11 +524,23 @@ dialog::backdrop {
 dialog.drawer {
 	opacity: 0;
 	transform: translateX(-100%);
-	transition:
-		opacity 250ms ease,
-		transform 250ms ease,
-		display 250ms allow-discrete,
-		overlay 250ms allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	dialog.drawer {
+		transition:
+			opacity 250ms ease,
+			transform 250ms ease,
+			display 250ms allow-discrete,
+			overlay 250ms allow-discrete;
+	}
+
+	dialog.drawer::backdrop {
+		transition:
+			background-color 250ms ease,
+			display 250ms allow-discrete,
+			overlay 250ms allow-discrete;
+	}
 }
 
 dialog.drawer[open] {
@@ -446,14 +550,11 @@ dialog.drawer[open] {
 
 dialog.drawer::backdrop {
 	background-color: rgb(0 0 0 / 0);
-	transition:
-		background-color 250ms ease,
-		display 250ms allow-discrete,
-		overlay 250ms allow-discrete;
+	backdrop-filter: blur(2px);
 }
 
 dialog.drawer[open]::backdrop {
-	background-color: rgb(0 0 0 / 45%);
+	background-color: rgb(0 0 0 / 55%);
 }
 
 @starting-style {
@@ -473,8 +574,9 @@ dialog.drawer[open]::backdrop {
 		bottom: 0;
 		width: 100%;
 		max-width: none;
-		height: min(80dvh, 44rem);
-		max-height: 80dvh;
+		height: min(82dvh, 44rem);
+		max-height: 82dvh;
+		border-radius: 1rem 1rem 0 0;
 		transform: translateY(100%);
 	}
 
@@ -489,29 +591,13 @@ dialog.drawer[open]::backdrop {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	details::details-content {
-		transition: none;
-	}
-
-	dialog.drawer,
-	dialog.drawer::backdrop {
-		transition: none;
-	}
-
-	.restaurant-card,
-	.restaurant-card__summary,
-	.menu-card,
-	.menu-item--favorite,
-	.carousel-chevron,
-	.ui-button {
-		transition: none !important;
-		transform: none !important;
-	}
-}
-
 footer > span {
 	color: var(--color-text-muted);
+}
+
+footer a {
+	color: var(--color-text-muted);
+	transition: color 150ms ease;
 }
 
 footer a:hover {

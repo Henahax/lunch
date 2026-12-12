@@ -42,12 +42,12 @@
 <details
 	open={isOpen}
 	ontoggle={(event) => onToggle?.(restaurant.slug, event.currentTarget.open)}
-	class="restaurant-card relative min-w-0 rounded-lg border"
+	class="restaurant-card relative min-w-0 rounded-xl border"
 >
 	<summary
-		class="restaurant-card__summary flex cursor-pointer items-center gap-1 px-2 py-1 pr-10 text-xl font-bold"
+		class="restaurant-card__summary flex min-h-11 cursor-pointer items-center gap-2 py-1.5 ps-3 pe-12 text-base font-bold sm:text-lg"
 	>
-		<h3 class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</h3>
+		<span class="min-w-0 flex-1 truncate">{restaurant.restaurantName}</span>
 		{#if favoriteDishCount > 0}
 			<span
 				class="menu-badge restaurant-card__favorite shrink-0"
@@ -73,11 +73,11 @@
 		rel="external noreferrer"
 		aria-label="Restaurantseite von {restaurant.restaurantName} öffnen"
 		title="Restaurantseite von {restaurant.restaurantName} öffnen"
-		class="ui-button restaurant-card__external-link absolute top-1 right-1 inline-flex translate-y-px items-center justify-center rounded border text-sm"
+		class="ui-button restaurant-card__external-link absolute top-1.5 right-1.5 inline-flex items-center justify-center rounded-lg border text-xs"
 	>
 		<i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
 	</a>
-	<div class="restaurant-card__content grid gap-4 p-2 pt-0">
+	<div class="restaurant-card__content grid gap-3 p-2.5 pt-1 sm:gap-4 sm:p-3.5 sm:pt-1.5">
 		<DailyMenuCarousel
 			{restaurant}
 			{days}
@@ -89,16 +89,18 @@
 		/>
 
 		{#each weeklyMenus as menu (menu.id)}
-			<section class="grid gap-1">
-				<div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
-					<h4 class="menu-section-title text-lg font-semibold">Wochenangebote</h4>
-					<p class="menu-period inline-flex items-center gap-1 self-start text-xs">
+			<section class="grid gap-1.5">
+				<div class="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+					<h4 class="menu-section-title text-sm font-semibold sm:text-base">Wochenangebote</h4>
+					<p class="menu-period inline-flex items-center gap-1 self-start text-xs tabular-nums">
 						<span class={{ 'stale-menu-date': isStale }}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
 						</span>
 					</p>
 				</div>
-				<div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-1.5">
+				<div
+					class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-1.5 sm:gap-2"
+				>
 					{#each menu.items as item (item.id)}
 						{@const title = withoutPrices(item.code ? `${item.code} – ${item.name}` : item.name)}
 						{@const category = item.category ? withoutPrices(item.category) : null}
@@ -108,19 +110,25 @@
 						)}
 						<div
 							class={[
-								'menu-card menu-item menu-item--weekly flex flex-col rounded px-3 py-1.5',
+								'menu-card menu-item menu-item--weekly flex flex-col gap-0.5 rounded-lg px-2.5 py-2',
 								{ 'menu-item--favorite': matches.length > 0 }
 							]}
 						>
-							{#if category}<p class="menu-item__category text-sm font-semibold">{category}</p>{/if}
-							<h5 class="menu-item__name font-semibold">{title}</h5>
+							{#if category}
+								<p class="menu-item__category text-[0.7rem] font-semibold uppercase">{category}</p>
+							{/if}
+							<h5 class="menu-item__name text-sm leading-snug font-semibold text-white">
+								{title}
+							</h5>
 							{#if matches.length > 0}
-								<p class="menu-item__favorite inline-flex items-center gap-1 text-xs">
+								<p class="menu-item__favorite inline-flex items-center gap-1 text-xs font-medium">
 									<i class="fa-solid fa-heart" aria-hidden="true"></i>
-									Lieblingsgericht: {matches.join(', ')}
+									<span>Lieblingsgericht: {matches.join(', ')}</span>
 								</p>
 							{/if}
-							{#if description}<p class="menu-item__description text-xs">{description}</p>{/if}
+							{#if description}
+								<p class="menu-item__description text-xs leading-snug">{description}</p>
+							{/if}
 						</div>
 					{/each}
 				</div>
