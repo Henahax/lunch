@@ -91,7 +91,7 @@
 		{#each weeklyMenus as menu (menu.id)}
 			<section class="grid gap-1.5">
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-					<h4 class="menu-section-title text-sm font-semibold sm:text-base">Wochenangebote</h4>
+				<h3 class="menu-section-title text-sm font-semibold sm:text-base">Wochenangebote</h3>
 					<p class="menu-period inline-flex items-center gap-1 self-start text-xs tabular-nums">
 						<span class={{ 'stale-menu-date': isStale }}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
@@ -117,9 +117,9 @@
 							{#if category}
 								<p class="menu-item__category text-[0.7rem] font-semibold uppercase">{category}</p>
 							{/if}
-							<h5 class="menu-item__name text-sm leading-snug font-semibold text-white">
+							<h4 class="menu-item__name text-sm leading-snug font-semibold text-white">
 								{title}
-							</h5>
+							</h4>
 							{#if matches.length > 0}
 								<p class="menu-item__favorite inline-flex items-center gap-1 text-xs font-medium">
 									<i class="fa-solid fa-heart" aria-hidden="true"></i>

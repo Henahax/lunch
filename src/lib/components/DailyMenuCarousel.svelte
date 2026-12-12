@@ -70,15 +70,18 @@
 {#if dailyMenus.length > 0}
 	<section class="grid gap-1.5">
 		<div class="flex items-center gap-2 px-0.5">
-			<h4 class="menu-section-title text-sm font-semibold sm:text-base">Tagesgerichte</h4>
+			<h3 class="menu-section-title text-sm font-semibold sm:text-base">Tagesgerichte</h3>
 			{#if isStale}<span class="stale-menu-age">Vorwoche</span>{/if}
 		</div>
 		<div class="relative min-w-0">
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<!-- Keep the scroll region keyboard-focusable so it can be scrolled without a pointer. -->
 			<div
 				bind:this={dailyCarousel}
 				id="daily-menu-carousel-{restaurant.slug}"
 				role="region"
-				aria-label="Tagesgerichte nach Wochentag"
+				aria-label="Tagesgerichte für {restaurant.restaurantName} nach Wochentag"
+				tabindex="0"
 				onscroll={updateScrollButtons}
 				class="daily-menu-carousel grid min-w-0 snap-x snap-mandatory auto-cols-[88%] grid-flow-col gap-2 overflow-x-auto overscroll-x-contain sm:snap-none sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible lg:grid-cols-5"
 			>
@@ -93,7 +96,7 @@
 							}
 						]}
 					>
-						<h5
+						<h4
 							class="menu-day__title flex items-center justify-between gap-2 text-sm font-semibold capitalize"
 							aria-current={isToday ? 'date' : undefined}
 						>
@@ -110,7 +113,7 @@
 									Heute
 								</span>
 							{/if}
-						</h5>
+						</h4>
 						{#each dailyMenus.filter((menu) => menu.validFrom === day.date) as menu (menu.id)}
 							{#each menu.items as item (item.id)}
 								{@const title = withoutPrices(item.name)}

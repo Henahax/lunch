@@ -548,6 +548,12 @@
 </script>
 
 <div class="mx-auto flex min-h-dvh w-full max-w-screen-2xl min-w-0 flex-col">
+	<a
+		href="#main-content"
+		class="sr-only fixed top-2 left-2 z-50 rounded-lg bg-(--color-surface) px-4 py-3 font-semibold text-white focus:not-sr-only"
+	>
+		Zum Hauptinhalt springen
+	</a>
 	<PageHeader
 		{favoriteCount}
 		visibleRestaurantCount={selectedRestaurants.length}
@@ -559,7 +565,7 @@
 		onOpenInfo={openInfo}
 	/>
 
-	<main class="flex min-w-0 flex-1 flex-col gap-2.5 px-2 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+	<main id="main-content" class="flex min-w-0 flex-1 flex-col gap-2.5 px-2 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
 		<FavoritesDrawer
 			bind:dialog={favoriteDialog}
 			{favorites}
