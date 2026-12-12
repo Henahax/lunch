@@ -37,14 +37,18 @@
 						href={restaurant.url}
 						target="_blank"
 						rel="external noreferrer"
-						class="ui-button grid grid-cols-[1fr_auto] items-center gap-x-2.5 gap-y-0.5 rounded-lg border px-2.5 py-2"
+						class="ui-button other-restaurant-link grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-0.5 rounded-lg border px-2.5 py-2"
 					>
-						<span class="self-end text-sm font-medium text-white">{restaurant.name}</span>
+						<span class="min-w-0 self-end text-sm font-medium [overflow-wrap:anywhere] text-white"
+							>{restaurant.name}</span
+						>
 						<i
 							class="fa-solid fa-up-right-from-square row-span-2 text-xs text-[var(--color-text-muted)]"
 							aria-hidden="true"
 						></i>
-						<span class="menu-item__description self-start text-xs">{restaurant.description}</span>
+						<span class="menu-item__description min-w-0 self-start text-xs [overflow-wrap:anywhere]"
+							>{restaurant.description}</span
+						>
 					</a>
 				{/each}
 			</nav>

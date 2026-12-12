@@ -331,7 +331,7 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 
 .menu-card {
 	background-color: color-mix(in srgb, var(--color-surface-muted) 75%, var(--color-surface));
-	border: 1px solid rgba(255, 255, 255, 0.06);
+	border: 1px solid var(--color-border-strong);
 	box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.2);
 	transition:
 		box-shadow 200ms ease,
@@ -340,7 +340,7 @@ details.restaurant-card[open] > .restaurant-card__external-link {
 }
 
 .menu-card:hover {
-	border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-subtle));
+	border-color: color-mix(in srgb, var(--color-accent) 68%, var(--color-border-subtle));
 	background-color: var(--color-surface-muted);
 	box-shadow:
 		0 4px 12px -2px rgba(0, 0, 0, 0.35),
@@ -607,4 +607,100 @@ footer a:hover {
 button,
 [type='checkbox'] {
 	cursor: pointer;
+}
+
+/* Header and restaurant card finish */
+.page-header {
+	isolation: isolate;
+}
+
+.page-header::before {
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	inset-inline-start: 0;
+	inline-size: min(46vw, 36rem);
+	background: radial-gradient(
+		ellipse at top left,
+		color-mix(in srgb, var(--color-primary) 22%, transparent),
+		transparent 72%
+	);
+	content: '';
+	pointer-events: none;
+}
+
+.header-meta-pill {
+	border-color: color-mix(in srgb, var(--color-primary-light) 22%, var(--color-border-subtle));
+	background: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--color-surface) 92%, var(--color-primary) 8%),
+		color-mix(in srgb, var(--color-surface) 85%, transparent)
+	);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.header-action {
+	min-block-size: 2.5rem;
+}
+
+.header-action--favorite-active {
+	border-color: color-mix(in srgb, var(--color-favorite) 28%, var(--color-border-subtle));
+	background-color: color-mix(in srgb, var(--color-favorite) 7%, var(--color-surface));
+}
+
+.restaurant-card {
+	transition:
+		box-shadow 200ms ease,
+		border-color 200ms ease,
+		background-color 200ms ease;
+}
+
+.restaurant-card[open] {
+	border-color: var(--color-border-strong);
+	background-color: color-mix(in srgb, var(--color-surface) 94%, var(--color-primary) 6%);
+	box-shadow:
+		0 8px 26px -8px rgba(0, 0, 0, 0.55),
+		inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.restaurant-card__summary {
+	min-block-size: 3rem;
+}
+
+.restaurant-card[open] > .restaurant-card__summary {
+	background-color: color-mix(in srgb, var(--color-primary) 7%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.restaurant-card:hover {
+		border-color: color-mix(in srgb, var(--color-primary-light) 40%, var(--color-border-subtle));
+		box-shadow:
+			0 8px 24px -4px rgba(0, 0, 0, 0.5),
+			0 0 16px -6px color-mix(in srgb, var(--color-primary) 25%, transparent),
+			inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.restaurant-card,
+	.restaurant-card__summary {
+		transition: none;
+	}
+}
+
+.other-restaurant-link {
+	border-color: var(--color-border-strong);
+	background-color: color-mix(in srgb, var(--color-surface-muted) 88%, var(--color-primary) 12%);
+	color: var(--color-text);
+}
+
+.other-restaurant-link .menu-item__description {
+	color: var(--color-text-muted);
+}
+
+.other-restaurant-link > i {
+	color: var(--color-accent);
+}
+
+.other-restaurant-link:hover {
+	border-color: color-mix(in srgb, var(--color-accent) 70%, var(--color-border-subtle));
 }

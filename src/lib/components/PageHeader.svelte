@@ -51,7 +51,7 @@
 </script>
 
 <header
-	class="page-header col-span-full grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 px-2.5 py-2 sm:px-4 lg:flex lg:gap-2.5"
+	class="page-header col-span-full grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 px-2.5 py-2.5 sm:px-4 lg:flex lg:gap-2.5"
 >
 	<h1
 		class="order-1 col-span-2 min-w-0 text-left text-xl font-bold tracking-tight sm:text-2xl lg:grow"
@@ -62,7 +62,10 @@
 			class="inline-flex items-center gap-2 text-inherit no-underline transition-colors hover:text-white"
 			title="Zur Startseite (Aktualisieren)"
 		>
-			<i class="fa-solid fa-utensils text-base opacity-80 sm:text-lg" aria-hidden="true"></i>
+			<i
+				class="fa-solid fa-utensils text-base text-[var(--color-accent)] sm:text-lg"
+				aria-hidden="true"
+			></i>
 			<span>Mittagessen</span>
 		</a>
 	</h1>
@@ -83,7 +86,10 @@
 	<button
 		type="button"
 		onclick={onOpenFavorites}
-		class="ui-button order-3 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium sm:h-10 lg:order-3 lg:w-auto"
+		class={[
+			'ui-button header-action order-3 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium sm:h-10 lg:order-3 lg:w-auto',
+			{ 'header-action--favorite-active': favoriteCount > 0 }
+		]}
 		aria-label="Lieblingsgerichte bearbeiten"
 	>
 		<i
@@ -103,7 +109,7 @@
 	<button
 		type="button"
 		onclick={onOpenRestaurants}
-		class="ui-button order-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium sm:h-10 lg:order-4 lg:w-auto"
+		class="ui-button header-action order-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium sm:h-10 lg:order-4 lg:w-auto"
 		aria-label="Angezeigte Imbisse & Restaurants konfigurieren"
 	>
 		<i class="fa-solid fa-sliders text-[var(--color-primary-light)]" aria-hidden="true"></i>
