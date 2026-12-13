@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<rect width="64" height="64" rx="16" fill="#242424" />
-	<circle cx="32" cy="32" r="27" fill="#f5efe6" />
-	<circle cx="32" cy="32" r="23" fill="#2c2c2c" />
-	<g fill="none" stroke="#f5efe6" stroke-linecap="round" stroke-width="2.5">
-		<path d="M24 15v7m8-9v9m8-7v7" />
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#20262f" />
+			<stop offset="100%" stop-color="#14181f" />
+		</linearGradient>
+		<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#fdce0d" />
+			<stop offset="100%" stop-color="#f59e0b" />
+		</linearGradient>
+		<clipPath id="bowl-clip">
+			<path d="M8 31h48c0 14.5-8.5 23-17.5 25H25.5C16.5 54 8 45.5 8 31z" />
+		</clipPath>
+	</defs>
+	<rect width="64" height="64" rx="14" fill="url(#bg)" />
+	<!-- Bold noon sun -->
+	<path d="M13 29.5a19 19 0 0 1 38 0z" fill="url(#sun)" />
+	<!-- Bold lunch bowl -->
+	<g clip-path="url(#bowl-clip)">
+		<rect x="7" y="30" width="50" height="27" fill="#e2e2e2" />
+		<rect x="7" y="35" width="50" height="4.5" fill="#21b7b3" />
+		<rect x="7" y="40.5" width="50" height="4.5" fill="#4265b2" />
+		<path d="M43 31h14v26H31c7-4.5 12-13 12-26z" fill="#000000" opacity="0.12" />
 	</g>
-	<path d="M17 31h30l-4 12-5 4H26l-5-4z" fill="#ee744e" />
-	<ellipse cx="32" cy="31" fill="#f7b16f" rx="15" ry="3.5" />
-	<ellipse cx="32" cy="32" fill="#2c2c2c" rx="12" ry="1.6" />
 </svg>
