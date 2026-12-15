@@ -91,7 +91,7 @@
 		{#each weeklyMenus as menu (menu.id)}
 			<section class="grid gap-1.5">
 				<div class="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-				<h3 class="menu-section-title text-sm font-semibold sm:text-base">Wochenangebote</h3>
+					<h3 class="menu-section-title text-sm font-semibold sm:text-base">Wochenangebote</h3>
 					<p class="menu-period inline-flex items-center gap-1 self-start text-xs tabular-nums">
 						<span class={{ 'stale-menu-date': isStale }}>
 							{formatDate(menu.validFrom)} – {formatDate(menu.validUntil)}
@@ -99,7 +99,7 @@
 					</p>
 				</div>
 				<div
-					class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-1.5 sm:gap-2"
+					class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-1.5 sm:gap-2"
 				>
 					{#each menu.items as item (item.id)}
 						{@const title = withoutPrices(item.code ? `${item.code} – ${item.name}` : item.name)}
