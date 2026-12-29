@@ -55,17 +55,17 @@
 				</ul>
 			</section>
 
-			<section class="grid gap-2.5" aria-labelledby="import-status-title">
-				<h3 id="import-status-title" class="text-sm font-semibold text-white">Importstatus</h3>
-				<div class="grid gap-2">
+			<details class="group border-t border-white/8 pt-3">
+				<summary id="import-status-title" class="cursor-pointer text-xs font-medium text-[var(--color-text-muted)]">
+					Importstatus ({statuses.length})
+				</summary>
+				<div class="mt-2 grid gap-1.5">
 					{#each statuses as status (status.sourceSlug)}
 						{@const hasError = Boolean(status.lastError)}
 						{@const isOutdated =
 							!hasError && Boolean(status.lastSuccessAt && isStale(status.lastSuccessAt))}
 						{@const isHealthy = !hasError && !isOutdated && Boolean(status.lastSuccessAt)}
-						<div
-							class="flex items-start gap-2.5 rounded-lg border border-white/6 bg-[color-mix(in_srgb,var(--color-surface-muted)_60%,var(--color-surface))] px-3 py-2 text-xs"
-						>
+						<div class="flex items-start gap-2 text-xs">
 							<span
 								class={[
 									'mt-1 size-2 shrink-0 rounded-full',
@@ -104,7 +104,7 @@
 						<p class="text-xs text-[var(--color-text-muted)]">Noch keine Importstatus vorhanden.</p>
 					{/each}
 				</div>
-			</section>
+			</details>
 		</div>
 	</div>
 </dialog>

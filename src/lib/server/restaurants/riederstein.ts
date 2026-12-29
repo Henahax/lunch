@@ -56,7 +56,12 @@ function parseValidityPeriod(text: string, now: Date): { validFrom: string; vali
 	const match = text.match(
 		/(\d{1,2})\.\s*(\d{1,2})\.?\s*(?:-|–|bis)\s*(\d{1,2})\.\s*(\d{1,2})\.?(?:\s*(\d{4}))?/i
 	);
-	if (!match) throw new Error('Gültigkeitszeitraum wurde in der Riederstein-PDF nicht gefunden.');
+	if (!match) {
+		const validFrom = mondayOf(berlinDate(now));
+		const friday = new Date(`${validFrom}T00:00:00Z`);
+		friday.setUTCDate(friday.getUTCDate() + 4);
+		return { validFrom, validUntil: friday.toISOString().slice(0, 10) };
+	}
 	return buildCurrentWeekPeriod(match, now);
 }
 
@@ -86,7 +91,10 @@ function buildCurrentWeekPeriod(
 			return { validFrom, validUntil };
 		}
 	}
-	throw new Error('Die Riederstein-PDF enthält keinen Zeitraum für die aktuelle Kalenderwoche.');
+	const validFrom = currentMonday;
+	const friday = new Date(`${validFrom}T00:00:00Z`);
+	friday.setUTCDate(friday.getUTCDate() + 4);
+	return { validFrom, validUntil: friday.toISOString().slice(0, 10) };
 }
 
 function isIntroductoryText(line: string): boolean {

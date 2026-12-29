@@ -615,7 +615,12 @@ button,
 	isolation: isolate;
 }
 
-.page-header::before {
+.page-header > h1 {
+	position: relative;
+	isolation: isolate;
+}
+
+.page-header > h1::before {
 	position: absolute;
 	z-index: -1;
 	inset-block: 0;
@@ -624,7 +629,7 @@ button,
 	inset-inline-start: -6rem;
 	inline-size: 20rem;
 	background: radial-gradient(
-		ellipse 4rem 1.75rem at 7.5rem 1.25rem,
+		ellipse 3rem 1.75rem at 6.5rem 50%,
 		color-mix(in srgb, var(--color-primary) 40%, transparent),
 		transparent 72%
 	);
