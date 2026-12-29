@@ -1,10 +1,11 @@
+@import '@fontsource-variable/cabin';
 @import 'tailwindcss';
 @import '@fortawesome/fontawesome-free/css/all.min.css';
 
 :root {
 	color-scheme: dark;
 	interpolate-size: allow-keywords;
-	font-family: 'Cabin', Arial, sans-serif;
+	font-family: 'Cabin Variable', 'Cabin', Arial, sans-serif;
 
 	--color-grey: #d5d5d5;
 	--color-grey-light: #e2e2e2;
