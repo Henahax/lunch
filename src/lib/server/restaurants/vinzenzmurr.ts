@@ -134,6 +134,13 @@ function parseItems(lines: string[]): ImportedMenuItem[] {
 			/^(?:die angegebenen preise|solange der vorrat|metzgerei vinzenzmurr)/i.test(value)
 		)
 			continue;
+		if (
+			/^(?:(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\s+)?(?:keine angebote|geschlossen|feiertag)(?:\s*[-–:].*)?$/i.test(
+				value
+			)
+		) {
+			continue;
+		}
 		const hasPrice = priceAtEnd.test(value);
 		const textWithoutPrice = hasPrice ? cleanText(value.replace(priceAtEnd, '')) : value;
 
@@ -211,8 +218,9 @@ export function parseVinzenzmurrMenu(html: string, now = new Date()): ImportedMe
 	const dailyItems = new Map<string, ImportedMenuItem[]>();
 	for (const currentGroup of groups) {
 		const items = parseItems(currentGroup.lines);
-		if (items.length === 0)
+		if (items.length === 0 && isWeeklyHeading(currentGroup.heading))
 			throw new Error(`Keine Gerichte in der Gruppe „${currentGroup.heading}“ erkannt.`);
+		if (items.length === 0) continue;
 		if (isWeeklyHeading(currentGroup.heading)) {
 			weeklyItems.push(...items);
 			continue;

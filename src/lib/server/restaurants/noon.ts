@@ -13,14 +13,20 @@ function cleanText(value: string): string {
 }
 
 function stripAllergenCodes(value: string): string {
-	return cleanText(value)
-		.replace(/\s*\(\s*[A-Z][A-Z0-9]*(?:\s*,\s*[A-Z][A-Z0-9]*)*\s*\)\s*/g, ' ')
-		.replace(/\s+([,.;:!?])/g, '$1')
-		.replace(/\s+/g, ' ')
-		.trim();
+	return value
+		.split('\t')
+		.map((column) =>
+			cleanText(column)
+				.replace(/\s*\(\s*[A-Z][A-Z0-9]*(?:\s*,\s*[A-Z][A-Z0-9]*)*\s*\)\s*/g, ' ')
+				.replace(/\s+([,.;:!?])/g, '$1')
+				.replace(/\s+/g, ' ')
+				.trim()
+		)
+		.join('\t');
 }
 
 function normalizeLabel(value: string): string {
+	if (value.includes('\t')) return value.split('\t').map(normalizeLabel).join('\t');
 	const compact = cleanText(value)
 		.replace(/\s/g, '')
 		.replace(/[–—]/g, '-')
@@ -98,10 +104,15 @@ function isWeekday(line: string): number | undefined {
 	return dayIndexes.get(line.replace(/\s/g, '').toLocaleUpperCase('de-DE'));
 }
 
-function weeklyTitle(line: string, section: 'bowl' | 'salad'): string | null {
-	const quoted = line.match(/^[„“"]\s*(.+?)\s*[„“”"]$/);
-	if (quoted) return quoted[1].trim();
-	if (section === 'salad' && (line === 'Cheffe' || /^\d+(?:[.,]\d+)?$/.test(line))) return line;
+function weeklyTitle(
+	line: string,
+	section: 'bowl' | 'salad'
+): { name: string; description: string } | null {
+	const quoted = line.match(/^[„“"]\s*(.+?)\s*[„“”"](?:\s+(.+))?$/);
+	if (quoted) return { name: quoted[1].trim(), description: quoted[2] ?? '' };
+	if (section === 'salad' && (line === 'Cheffe' || /^\d+(?:[.,]\d+)?$/.test(line))) {
+		return { name: line, description: '' };
+	}
 	return null;
 }
 
@@ -110,17 +121,17 @@ function parseMenuLines(
 	currentWeek: { year: number; week: number },
 	allowNextWeek: boolean
 ): ImportedMenuPlan[] {
-	const weekNumber = lines.map((line) => line.match(/^KW\s*(\d{1,2})$/i)).find(Boolean)?.[1];
+	const weekNumber = lines.map((line) => line.match(/\bKW\.?\s*(\d{1,2})\b/i)).find(Boolean)?.[1];
 	const pdfWeek = Number(weekNumber);
 	const upcomingWeek = nextIsoWeek(currentWeek);
 	const isCurrentWeek = pdfWeek === currentWeek.week;
 	const isNextWeek = allowNextWeek && pdfWeek === upcomingWeek.week;
-	if (!weekNumber || (!isCurrentWeek && !isNextWeek)) {
+	if (weekNumber && !isCurrentWeek && !isNextWeek) {
 		const expectedWeeks = allowNextWeek
 			? `${currentWeek.week} oder ${upcomingWeek.week}`
 			: `${currentWeek.week}`;
 		throw new Error(
-			`PDF enthält keine erwartete Kalenderwoche (erwartet: KW ${expectedWeeks}; PDF: KW ${weekNumber ?? '?'}).`
+			`PDF enthält keine erwartete Kalenderwoche (erwartet: KW ${expectedWeeks}; PDF: KW ${weekNumber}).`
 		);
 	}
 
@@ -131,6 +142,8 @@ function parseMenuLines(
 	let dayIndex: number | undefined;
 	let dailyCategory: string | null = null;
 	let weeklySection: 'bowl' | 'salad' | null = null;
+	let dailyColumnsActive = false;
+	let dailyColumnItems: (ImportedMenuItem | undefined)[] = [undefined, undefined];
 	let pendingWeekly: WeeklyItem | null = null;
 	let awaitingBowlVegetarianOption = false;
 
@@ -143,45 +156,73 @@ function parseMenuLines(
 	};
 
 	for (const rawLine of lines) {
-		const line = normalizeLabel(stripAllergenCodes(rawLine));
+		let line = normalizeLabel(stripAllergenCodes(rawLine));
 		if (!line) continue;
-		const day = isWeekday(line);
+		const inlineDay = line.match(/^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag)\b\s*(.*)$/i);
+		const day = inlineDay ? isWeekday(inlineDay[1]) : isWeekday(line);
 		if (day !== undefined) {
 			flushWeekly();
 			dayIndex = day;
 			dailyCategory = null;
+			dailyColumnsActive = false;
+			dailyColumnItems = [undefined, undefined];
 			weeklySection = null;
-			continue;
+			line = inlineDay?.[2] ?? '';
+			if (!line) continue;
 		}
 
-		if (line === 'Weekly Bowl') {
+		if (/^(?:Weekly[- ]?Bowl|Bowl|Wochensalat)(?:\s+Montag\s*[–-]\s*Freitag)?$/i.test(line)) {
 			flushWeekly();
 			dayIndex = undefined;
 			dailyCategory = null;
-			weeklySection = 'bowl';
+			weeklySection = /^Wochensalat/i.test(line) ? 'salad' : 'bowl';
 			continue;
 		}
-		if (line === 'Wochensalat') {
-			flushWeekly();
-			dayIndex = undefined;
-			dailyCategory = null;
-			weeklySection = 'salad';
-			continue;
-		}
-		if (/^KW\s*\d{1,2}$/i.test(line) || /^\(?\d+\)?$/.test(line) || /^www\./i.test(line)) {
+		if (/^KW\.?\s*\d{1,2}$/i.test(line) || /^\(?\d+\)?$/.test(line) || /^www\./i.test(line)) {
 			if (/^www\./i.test(line)) break;
 			continue;
 		}
 
 		if (dayIndex !== undefined) {
-			if (
-				line === 'Mit Fleisch' ||
-				line === 'Vegan' ||
-				line === 'Vegetarisch' ||
-				line === 'Vegetarisch / Fisch'
-			) {
-				dailyCategory = line;
+			if (/DAILY SPECIAL/i.test(line) && /GREEN KITCHEN|PLANT-BASED/i.test(line)) {
+				dailyColumnsActive = true;
 				continue;
+			}
+			if (dailyColumnsActive) {
+				const columns = line.split('\t');
+				if (columns.some((column) => /^(?:Feiertag|geschlossen|keine Angebote)\b/i.test(column))) {
+					continue;
+				}
+				for (const [index, rawColumn] of columns.entries()) {
+					const column = cleanText(rawColumn);
+					if (!column || index > 1) continue;
+					const item = dailyColumnItems[index];
+					if (item) {
+						item.description = cleanText(`${item.description} ${column}`);
+					} else {
+						const newItem: ImportedMenuItem = {
+							code: '',
+							category: index === 0 ? 'Daily Special' : 'Green Kitchen / Plant-Based',
+							name: column,
+							description: ''
+						};
+						dayItems[dayIndex].push(newItem);
+						dailyColumnItems[index] = newItem;
+					}
+				}
+				continue;
+			}
+			if (/^(?:Feiertag|geschlossen|keine Angebote)\b/i.test(line)) {
+				dailyCategory = null;
+				continue;
+			}
+			const category = line.match(
+				/^(Mit Fleisch|Vegan|Vegetarisch(?:\s*\/\s*Fisch)?)(?:\s+|$)(.*)$/i
+			);
+			if (category) {
+				dailyCategory = normalizeLabel(category[1]);
+				line = category[2].trim();
+				if (!line) continue;
 			}
 			if (dailyCategory && !/^Tagesgerichte$/i.test(line)) {
 				const previousItem = dayItems[dayIndex].at(-1);
@@ -195,6 +236,7 @@ function parseMenuLines(
 					name: line,
 					description: ''
 				});
+				continue;
 			}
 			continue;
 		}
@@ -239,8 +281,9 @@ function parseMenuLines(
 			pendingWeekly = {
 				code: '',
 				category: weeklySection === 'bowl' ? 'Weekly Bowl' : 'Wochensalat',
-				name: weeklySection === 'salad' && /^\d/.test(title) ? `Salat ${title}` : title,
-				description: ''
+				name:
+					weeklySection === 'salad' && /^\d/.test(title.name) ? `Salat ${title.name}` : title.name,
+				description: title.description
 			};
 		} else if (pendingWeekly) {
 			pendingWeekly.description = cleanText(`${pendingWeekly.description} ${line}`);
@@ -248,22 +291,27 @@ function parseMenuLines(
 	}
 	flushWeekly();
 
-	if (dayItems.some((items) => items.length === 0) || weeklyItems.length === 0) {
-		throw new Error(
-			'Tages- oder Wochenmenüs konnten nicht vollständig aus der PDF gelesen werden.'
-		);
-	}
-
-	const dailyPlans = dayItems.map((items, index) => {
+	const dailyPlans = dayItems.flatMap((items, index) => {
+		if (items.length === 0) return [];
 		const date = new Date(`${monday}T00:00:00Z`);
 		date.setUTCDate(date.getUTCDate() + index);
 		const validFrom = date.toISOString().slice(0, 10);
-		return { menuType: 'daily' as const, validFrom, validUntil: validFrom, items };
+		return [{ menuType: 'daily' as const, validFrom, validUntil: validFrom, items }];
 	});
-	return [
-		...dailyPlans,
-		{ menuType: 'weekly' as const, validFrom: monday, validUntil: friday, items: weeklyItems }
-	];
+	const plans: ImportedMenuPlan[] = [...dailyPlans];
+	if (weeklyItems.length > 0) {
+		plans.push({ menuType: 'weekly', validFrom: monday, validUntil: friday, items: weeklyItems });
+	}
+	if (plans.length === 0) {
+		const textPreview = lines
+			.slice(0, 30)
+			.map((line, index) => `${index + 1}: ${line.replace(/\t/g, ' | ').slice(0, 120)}`)
+			.join(' | ');
+		throw new Error(
+			`In der PDF wurden keine Speisepläne erkannt. Extrahierter Text: ${textPreview || '[leer]'}`
+		);
+	}
+	return plans;
 }
 
 export async function importNoonMenu(now = new Date()) {
@@ -306,7 +354,7 @@ export async function importNoonMenu(now = new Date()) {
 		const page = await document.getPage(1);
 		const content = await page.getTextContent();
 		plans = parseMenuLines(
-			extractPdfLines(content.items).map(normalizeLabel),
+			extractPdfLines(content.items, 0.75, 28).map(normalizeLabel),
 			currentWeek,
 			allowNextWeek
 		);

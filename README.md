@@ -8,7 +8,7 @@ Eine responsive Anwendung für aktuelle Mittagsgerichte teilnehmender Restaurant
 - Mobiles Tagesmenü-Carousel mit Wischgeste, Scroll-Snap und Pfeilen; auf dem Desktop erscheint ein Raster.
 - Aufklappbare Restaurantbereiche: mobil ist jeweils ein Bereich geöffnet, auf dem Desktop lassen sich die Bereiche unabhängig öffnen. „Weitere Restaurants“ hat passende Standardzustände für Mobile und Desktop; die Auswahl wird in einem Cookie gespeichert.
 - Lieblingsgerichte werden im aktuellen Browser gespeichert und mit den Menüs abgeglichen. Optionale Browser-Erinnerungen laufen werktags, solange die App geöffnet ist.
-- Menüs werden importiert und in SQLite gespeichert. Der Importstatus ist in der App sichtbar; bei fehlgeschlagenen Aktualisierungen bleiben die zuletzt erfolgreich geladenen Menüs verfügbar.
+- Menüs werden importiert und in SQLite gespeichert. Der kompakte Importstatus ist im Info-Drawer einklappbar; bei fehlgeschlagenen Aktualisierungen bleiben die zuletzt erfolgreich geladenen Menüs verfügbar.
 - Als PWA installierbar; die zuletzt geladene Startseite ist offline verfügbar.
 
 ## Restaurants
